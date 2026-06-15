@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Василиса самая лучшая❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #b0958c; /* Светлый нежный латте */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Обертка для текста и кнопок */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Заголовок-вопрос */
+        .question {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 80px; 
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            white-space: nowrap; 
+        }
+
+        /* Контейнер для кнопок, строго равный ширине текста */
+        .buttons-container {
+            display: flex;
+            justify-content: space-between; /* Разносит кнопки под концы текста */
+            width: 100%;
+            height: 68px;
+            position: relative;
+        }
+
+        /* Общие стили для кнопок */
+        .btn {
+            width: 140px;
+            height: 68px;       
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #ff69b4;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Кнопка ДА (под концом слова "гулять") */
+        .btn-yes {
+            transition: transform 0.1s ease;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            background-color: #ff52a2;
+        }
+
+        /* Кнопка НЕТ (под знаком "?") */
+        .btn-no {
+            position: absolute;
+            right: 0; /* Изначально прижата строго под знак вопроса */
+            top: 0;
+            transition: left 0.1s ease, top 0.1s ease; 
+        }
+        
+        /* Стили для мелькающих розовых звездочек */
+        .star {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ffb6c1;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: blink 2s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Главная обертка -->
+    <div class="content-wrapper">
+        <!-- Надпись-вопрос -->
+        <h1 class="question">Василиса самая красивая девочка</h1>
+
+        <!-- Контейнер с кнопками -->
+        <div class="buttons-container">
+            <!-- Кнопка ДА -->
+            <button class="btn btn-yes" id="yesButton">Да</button>
+            <!-- Кнопка НЕТ -->
+            <button class="btn btn-no" id="noButton">Нет</button>
+        </div>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('noButton');
+        const yesButton = document.getElementById('yesButton');
+        
+        let hoverCount = 0;
+
+        // Логика убегания от курсора
+        noButton.addEventListener('mouseover', () => {
+            hoverCount++;
+
+            // Каждый 5-й раз кнопка замирает, чтобы на нее всё же можно было нажать
+            if (hoverCount % 5 === 0) {
+                return; 
+            }
+
+            // Отключаем начальное выравнивание, чтобы кнопка могла летать
+            noButton.style.right = 'auto';
+
+            // Небольшой отступ от физических краев экрана
+            const edgePadding = 10;
+
+            // Вычисляем максимальные координаты, чтобы кнопка не ушла за рамки
+            const maxX = window.innerWidth - noButton.offsetWidth - edgePadding;
+            const maxY = window.innerHeight - noButton.offsetHeight - edgePadding;
+
+            // Генерируем случайные координаты
+            let randomX = Math.floor(Math.random() * (maxX - edgePadding)) + edgePadding;
+            let randomY = Math.floor(Math.random() * (maxY - edgePadding)) + edgePadding;
+
+            // Защита от вылета в минус
+            if (randomX < edgePadding) randomX = edgePadding;
+            if (randomY < edgePadding) randomY = edgePadding;
+
+            // Перемещаем кнопку
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+        });
+
+        // Маленькое окошко при клике на "Да"
+        yesButton.addEventListener('click', () => {
+            alert('Ну я же говорил!!!');
+        });
+
+        // Маленькое окошко при клике на "Нет"
+        noButton.addEventListener('click', () => {
+            alert('Все равно она самая лучшая❤️!!');
+            // Возвращаем кнопку обратно под знак вопроса
+            noButton.style.left = 'auto';
+            noButton.style.top = '0';
+            noButton.style.right = '0';
+        });
+
+        // Генерация случайных мерцающих звездочек на фоне
+        const starsCount = 50;
+        for (let i = 0; i < starsCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.animationDelay = `${Math.random() * 2}s`;
+            document.body.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
